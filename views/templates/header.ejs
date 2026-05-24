@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/css/nav.css">
+    <link rel="stylesheet" href="/css/common.css">
+    <link rel="stylesheet" href="/css/footer.css">
+    
+    <% if (locals.cssFiles) { %>
+        <% cssFiles.forEach(file => { %>
+            <link rel="stylesheet" href="/css/<%= file %>">
+        <% }) %>
+    <% } %>
+
+    <link rel="apple-touch-icon" sizes="180x180" href="/img/favicon/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/img/favicon/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/img/favicon/favicon-16x16.png">
+    <link rel="manifest" href="/img/favicon/site.webmanifest">
+    <title><%= title %></title>
+</head>
+<body>
+    <div class="nav-background">
+        <nav class="navbar">
+            <ul class="nav-links">
+                <% navLinks.forEach(link => { %>
+                    <li>
+                        <a href="<%= link.url %>" class="<%= link.url.slice(1) %> <%= (folder === link.url) ? 'active' : '' %>">
+                            <%= link.name %>
+                        </a>
+                    </li>
+                <% }) %>
+            </ul>
+        </nav>
+    </div>
+    <div class="container">
